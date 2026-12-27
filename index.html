@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mokomoko key ring studio</title>
+<meta name="claude:search" content="A key ring design studio. Pick a puffy graffiti shape, a material, a two-tone colorway, a charm and an engraving, and a large 3D key ring updates at once. Drag it to turn it. A quiet white product page around a loud designer toy. Also known as a keychain customizer or product configurator.">
+<meta name="description" content="Design a puffy key ring: pick a shape, material, color, charm and engraving, and see it change as you go.">
+<meta name="theme-color" content="#f4f4f3">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+  <section class="stage" id="stage" aria-label="Preview">
+    <canvas id="preview" role="img" tabindex="0" aria-label="Key ring preview"></canvas>
+    <p class="fallback">The 3D preview needs WebGL 2, which this browser has turned off or doesn’t support.</p>
+  </section>
+
+  <form id="studio" autocomplete="off">
+    <header>
+      <h1>Mokomoko key ring</h1>
+      <p id="summary" aria-live="polite"></p>
+    </header>
+
+    <fieldset>
+      <legend>Shape</legend>
+      <div class="options shapes" id="shape"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Material <span id="material-note"></span></legend>
+      <div class="options materials" id="material"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Color <span id="color-note"></span></legend>
+      <div class="options colors" id="color"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Charm</legend>
+      <div class="options charms" id="charm"></div>
+    </fieldset>
+
+    <div class="field">
+      <label for="engraving">Engraving</label>
+      <span id="count"></span>
+      <input id="engraving" name="engraving" type="text" maxlength="14" value="MOKO" placeholder="A name, a tag, a date" spellcheck="false" enterkeyhint="done" aria-describedby="count">
+    </div>
+
+    <p class="note">This is a design mock-up. Nothing is for sale, and what you type stays on this page.</p>
+  </form>
+</main>
+<noscript><p class="note">The studio needs JavaScript to draw the preview.</p></noscript>
+<script src="geometry.js"></script>
+<script src="renderer.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
