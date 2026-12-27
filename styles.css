@@ -1,0 +1,125 @@
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("fonts/instrument-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+/* Used only for the engraving, never for the interface. */
+@font-face {
+  font-family: "Bagel Fat One";
+  src: url("fonts/bagel-fat-one.woff2") format("woff2");
+  font-display: block;
+}
+
+:root {
+  color-scheme: light;
+  --ink: #111214;
+  --muted: #63666b;
+  --idle: #85888d;
+  --line: #dddddb;
+  --stage: #f4f4f3;
+  --focus: #1b5cff;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 16px/1.5 "Instrument Sans", system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Preview: stays in view while the options scroll beneath it. */
+.stage {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 52vh;
+  height: 52svh;
+  min-height: 230px;
+  background: var(--stage);
+}
+#preview { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+#preview:active { cursor: grabbing; }
+#preview:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+.fallback { display: none; margin: 0; padding: 40px 24px; color: var(--muted); }
+.unsupported .fallback { display: block; }
+.unsupported canvas { display: none; }
+
+form { max-width: 560px; margin: 0 auto; padding: 36px 22px 64px; }
+h1 { margin: 0; font-size: clamp(28px, 7.4vw, 40px); line-height: 1.1; font-weight: 500; letter-spacing: -.025em; text-wrap: balance; }
+#summary { margin: 10px 0 0; min-height: 3em; max-width: 34em; color: var(--muted); overflow-wrap: anywhere; }
+
+fieldset, .field { margin: 40px 0 0; padding: 0; border: 0; }
+legend, .field label { padding: 0; font-weight: 500; }
+legend span, #count { font-weight: 400; color: var(--muted); }
+legend span { margin-left: 8px; }
+
+.options { display: grid; margin-top: 14px; }
+.shapes, .charms { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.materials { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.colors { grid-template-columns: repeat(8, minmax(0, 48px)); justify-content: space-between; margin-inline: -5px; }
+
+.option { position: relative; display: flex; }
+.option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.face { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 6px 0; border-radius: 6px; color: var(--muted); font-size: 14px; line-height: 1.25; text-align: center; }
+.face svg { width: min(100%, 52px); height: 52px; fill: var(--idle); transition: fill .15s; }
+.face canvas { width: 56px; height: 56px; }
+.name { padding-bottom: 3px; border-bottom: 2px solid transparent; }
+
+.option:hover .face { color: var(--ink); }
+.option:hover svg { fill: #55585d; }
+.option input:checked + .face { color: var(--ink); }
+.option input:checked + .face svg { fill: var(--ink); }
+.option input:checked + .face .name { border-color: var(--ink); }
+.option input:focus-visible + .face { outline: 3px solid var(--focus); outline-offset: 1px; }
+
+/* "None" has no picture: a plain struck circle stands in. */
+#charm [value=none] + .face canvas { width: 34px; height: 34px; margin: 11px; border: 1.5px solid var(--idle); border-radius: 50%; background: linear-gradient(135deg, transparent 47.5%, var(--idle) 47.5% 52.5%, transparent 52.5%); }
+
+.colors .face { aspect-ratio: 1; justify-content: center; padding: 0; border-radius: 50%; }
+.colors i { width: 70%; height: 70%; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .12); }
+.colors .option:hover .face { box-shadow: inset 0 0 0 1px var(--line); }
+.colors .option input:checked + .face { box-shadow: inset 0 0 0 2px var(--ink); }
+
+.field { display: flex; flex-wrap: wrap; justify-content: space-between; }
+.field input {
+  flex: 1 0 100%;
+  height: 52px;
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1.5px solid var(--idle);
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 22px;
+}
+.field input::placeholder { color: #75787d; }
+.field input:focus { outline: 0; border-color: var(--focus); box-shadow: 0 1.5px 0 var(--focus); }
+
+.note { margin: 40px 0 0; font-size: 14px; color: var(--muted); }
+
+@media (max-width: 359px) {
+  .face { font-size: 12.5px; }
+}
+
+@media (min-width: 860px) {
+  main { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(400px, 1fr); }
+  .stage { height: 100vh; height: 100svh; }
+  form { width: 100%; padding: 11vh 48px 80px; }
+}
+
+/* Short landscape phones: side by side, so the preview and the options both fit. */
+@media (max-height: 480px) and (min-width: 560px) and (max-width: 859px) {
+  main { display: grid; grid-template-columns: 1fr 1fr; }
+  .stage { height: 100vh; height: 100svh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
